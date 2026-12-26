@@ -1,0 +1,11 @@
+name: p2calib
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy<2
+  - pyyaml
+  - opencv
+  - open3d=0.19.0
+  - pyside6

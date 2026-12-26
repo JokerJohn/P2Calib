@@ -1,0 +1,13 @@
+P²Calib
+Copyright (c) 2026 Xiangcheng Hu
+Released under the MIT License (see LICENSE).
+
+The graphical workflow of P²Calib (dataset browsing, operator-drawn LiDAR and
+image regions of interest, per-sample detection, multi-scene optimisation and
+export) was inspired by FAST-Calib (https://github.com/hku-mars/FAST-Calib),
+which is distributed under the GNU General Public License v2.0.
+
+No FAST-Calib source code is included in this repository. The four-hole board
+geometry, the ArUco marker assignment and the hole-ordering convention follow
+the published board design; their behaviour is specified in docs/BOARD_SPEC.md
+and implemented independently in p2calib/feature_detector.py.

@@ -1,0 +1,8 @@
+# pip requirements of P2Calib (Python 3.10). The conda route
+# (environment.yml / scripts/setup_p2calib_env.sh) is the tested one.
+# NumPy < 2 because the Open3D 0.19 wheels are built against NumPy 1.x.
+numpy>=1.24,<2.0
+PyYAML>=6.0
+opencv-contrib-python==4.10.0.84
+open3d==0.19.0
+PySide6>=6.4,<6.12

@@ -1,0 +1,7 @@
+marker_size: 0.2
+delta_width_qr_center: 0.55
+delta_height_qr_center: 0.35
+delta_width_circles: 0.5
+delta_height_circles: 0.4
+circle_radius: 0.12
+min_detected_markers: 3

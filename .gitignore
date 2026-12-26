@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+results/
+# GUI outputs written next to a dataset
+**/p2calib_results/
+**/.p2calib_project.json
+.pytest_cache/
