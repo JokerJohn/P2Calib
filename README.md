@@ -38,7 +38,7 @@ The accuracy of LiDAR-camera calibration with a four-hole board is limited by ho
 
 </div>
 
-Click the image to play the full paper video (115 s, with narration).
+Click the image to play the full paper video (89 s, with narration).
 
 ## Method
 
@@ -110,6 +110,14 @@ $$
 
 | <img src="./README/tab_real.png"> | <img src="./README/projection.png"> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
+
+**Other LiDAR types.** The same detector settings also apply to scanning LiDARs, shown here on the Livox Avia and Mid-360 scenes provided by FAST-Calib. Quantitative results on these datasets are given in the [arXiv version](https://arxiv.org/abs/2609.07516).
+
+<div align="center">
+
+<img src="./README/gif_other.gif" width="92%">
+
+</div>
 
 ## Getting Started
 
