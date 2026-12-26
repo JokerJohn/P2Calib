@@ -111,7 +111,7 @@ $$
 | <img src="./README/tab_real.png"> | <img src="./README/projection.png"> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 
-**Other LiDAR types.** The same detector settings also apply to scanning LiDARs, shown here on the Livox Avia and Mid-360 scenes provided by FAST-Calib. Quantitative results on these datasets are given in the [arXiv version](https://arxiv.org/abs/2609.07516).
+**Other LiDAR types.** P²Calib also extends to scanning LiDARs, shown here on the Livox Avia and Mid-360 scenes provided by FAST-Calib. Quantitative results on these datasets are given in the [arXiv version](https://arxiv.org/abs/2609.07516).
 
 <div align="center">
 
