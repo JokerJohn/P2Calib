@@ -146,19 +146,4 @@ print(lidar_det.centers_lidar, image_det.centers_cam)
 ```bash
 # a dataset in the GUI layout (8 scenes, or --full-protocol for all 60)
 python scripts/make_synthetic_dataset.py --out /tmp/p2calib_synth --grid accum
-
-# the four variants on the synthetic protocol (center error, detection count,
-# joint extrinsic error and leave-one-frame-out reprojection error per variant)
-python scripts/run_synth_protocol.py --out results/synth_protocol.json
-python scripts/run_synth_protocol.py --grids accum --seeds 7 --quick     # a faster subset
 ```
-
-`run_synth_protocol.py --all-variants` adds the tolerance-band variants of the radius prior, and `--noise-sweep` the range-noise sweep on the mid-range group.
-
-## 6. Smoke Test
-
-```bash
-python tests/test_smoke.py
-```
-
-The test simulates one board at 2.5 m, renders its camera image, runs the full pipeline and checks that the four LiDAR and the four camera hole centers lie within 5 mm of the ground truth.

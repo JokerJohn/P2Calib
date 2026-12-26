@@ -2,7 +2,7 @@
 
 SPDX-License-Identifier: MIT. Copyright (c) 2026 Xiangcheng Hu.
 
-This document specifies the board model, the camera-side board localisation and the hole-ordering convention of P²Calib. It is derived from two sources only: the CAD description of the board, as given by the fields of `board_config.yaml`, and black-box input/output records of the package (Section 6). The implementation in `p2calib/feature_detector.py` (`board_layout`, `locate_board_in_camera`, `order_hole_centers` and their helpers) is written against this specification.
+This document specifies the board model, the camera-side board localisation and the hole-ordering convention of P²Calib. It is derived from the CAD description of the board, as given by the fields of `board_config.yaml`, and from input/output records of the package. The implementation in `p2calib/feature_detector.py` (`board_layout`, `locate_board_in_camera`, `order_hole_centers` and their helpers) is written against this specification.
 
 ## 1. Board Frame
 
@@ -75,29 +75,3 @@ For a convex quadrilateral, the result therefore starts at the corner with the s
 | `locate_board_in_camera(image, camera, layout, min_markers) -> BoardLocalisation` | Section 3; carries detections, pose, ordered camera/pixel/board hole centres, or the failure message |
 | `hole_center_order(points, axis_mode) -> List[int]` | Section 4 permutation |
 | `order_hole_centers(points, axis_mode) -> List[List[float]]` | Section 4, applied to the points |
-
-## 6. Black-Box Records
-
-The records below were taken from the package before the rewrite, by calling its public and module-level functions with chosen inputs and storing their outputs; they define the acceptance tests of the rewrite.
-
-**Board layout.** Default board (s = 0.20, a = 0.55, b = 0.35, W = 0.50, H = 0.40), cell order top-left, top-right, bottom-right, bottom-left:
-
-| Marker id | Corners (x, y), z = 0 |
-|---|---|
-| 1 | (−0.65, 0.45), (−0.45, 0.45), (−0.45, 0.25), (−0.65, 0.25) |
-| 2 | (0.45, 0.45), (0.65, 0.45), (0.65, 0.25), (0.45, 0.25) |
-| 4 | (0.45, −0.25), (0.65, −0.25), (0.65, −0.45), (0.45, −0.45) |
-| 3 | (−0.65, −0.25), (−0.45, −0.25), (−0.45, −0.45), (−0.65, −0.45) |
-
-Hole centres: (−0.25, 0.20), (0.25, 0.20), (0.25, −0.20), (−0.25, −0.20). Two further boards (s = 0.10, a = 0.70, b = 0.30, W = 0.46, H = 0.22; s = 0.17, a = 0.513, b = 0.333, W = 0.61, H = 0.37) were recorded bit-exactly in float32/float64.
-
-**Ordering.** A 0.50 x 0.40 rectangle rotated in steps of 15 degrees, all 24 input permutations per step. The output never depends on the input permutation. With labels 0..3 = (−,+), (+,+), (+,−), (−,−) in a y-up plane, the camera-mode output at 0 degrees is (3, 0, 1, 2); the start corner advances by one label at the rotations where a new corner attains the smallest polar angle (between 30 and 45, 135 and 150, 210 and 225, 315 and 330 degrees). The LiDAR mode on the (y, z) plane gives (1, 2, 3, 0) at 0 degrees with the same transitions. Further records: 6000 random point sets in both modes, 500 point/payload pairs, degenerate sets (duplicate, collinear and coincident points, all permutations), sets of three and five points (returned unchanged).
-
-**Camera localisation.** All eight synthetic demo samples, the smoke-test board and three real scenes of an FS dataset (r20_5_1, r20_5_7, r20_5_14), each with and without the image ROI, plus edge cases: an unreadable path, a blank image, an image with only foreign markers, a board image with one additional foreign marker, a board image masked to two markers and to one marker, each for m ∈ {−3, 0, 1, 2, 3, 4, 5}. Recorded: hole centres (camera and pixel), marker ids and corners, the projected and measured hole outlines, messages and a hash of the debug image. Example, demo sample `single_2.5m_center_0`, camera-frame hole centres in metres:
-
-    (−0.199901, −0.229867, 2.602209)
-    (−0.199484,  0.169950, 2.614292)
-    ( 0.300289,  0.169884, 2.599215)
-    ( 0.299872, −0.229933, 2.587132)
-
-**LiDAR side.** For the same samples, the full (radius + layout prior) and the baseline variant: ordered hole centres, pre-projection centres, hole records and diagnostics.

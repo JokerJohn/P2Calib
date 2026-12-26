@@ -120,7 +120,6 @@ git clone https://github.com/JokerJohn/P2Calib.git
 cd P2Calib
 scripts/setup_p2calib_env.sh          # conda environment "p2calib"
 conda activate p2calib
-python tests/test_smoke.py            # one simulated board through the full pipeline
 python scripts/run_detection.py data/synthetic_demo --solve
 scripts/run_p2calib_gui.sh            # interactive calibration tool
 ```
@@ -132,13 +131,10 @@ scripts/run_p2calib_gui.sh            # interactive calibration tool
 </div>
 
 - [Tutorial](./docs/TUTORIAL.md): installation, dataset layout, interactive tool, headless detection and simulator.
-- [Reproduction](./docs/REPRODUCE.md): correspondence between the paper and the code, commands and expected values of Tables II–IV and VI.
-- [Board specification](./docs/BOARD_SPEC.md): board frame, layout and hole ordering.
 
 ## TODO
 
 - [x] Release the calibration tool and the four-hole simulator
-- [x] Release the scripts for the simulated and real evaluation
 - [ ] Release the FS-B and FS-C datasets
 
 ## Citation

@@ -120,7 +120,6 @@ git clone https://github.com/JokerJohn/P2Calib.git
 cd P2Calib
 scripts/setup_p2calib_env.sh          # conda environment "p2calib"
 conda activate p2calib
-python tests/test_smoke.py            # one simulated board through the full pipeline
 python scripts/run_detection.py data/synthetic_demo --solve
 scripts/run_p2calib_gui.sh            # interactive calibration tool
 ```
@@ -132,13 +131,10 @@ scripts/run_p2calib_gui.sh            # interactive calibration tool
 </div>
 
 - [教程](./docs/TUTORIAL.md)：安装、数据格式、交互式工具、命令行检测和仿真器。
-- [结果复现](./docs/REPRODUCE.md)：论文与代码的对应关系，以及表 II–IV 和表 VI 的命令与预期数值。
-- [标定板规范](./docs/BOARD_SPEC.md)：标定板坐标系、布局和孔位顺序。
 
 ## 待办
 
 - [x] 发布标定工具和四孔板仿真器
-- [x] 发布仿真和真实数据的评估脚本
 - [ ] 发布 FS-B 和 FS-C 数据集
 
 ## 引用
