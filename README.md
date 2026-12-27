@@ -27,7 +27,9 @@ The accuracy of LiDAR-camera calibration with a four-hole board is limited by ho
 
 ## News
 
-- **2026/12**: P²Calib is accepted by *IEEE Transactions on Industrial Informatics* (TII). The code, the calibration tool and the board simulator are released.
+- **2026/12/25**: P²Calib is accepted by *IEEE Transactions on Industrial Informatics* (TII). The code, the calibration tool and the board simulator are released.
+- **2026/11/16**: Minor revision decision received from TII.
+- **2026/10/13**: Initial manuscript submitted to TII.
 - **2026/09/07**: Repository created.
 
 ## Video
@@ -111,7 +113,7 @@ $$
 | <img src="./README/tab_real.png"> | <img src="./README/projection.png"> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 
-**Other LiDAR types.** P²Calib also extends to scanning LiDARs, shown here on the Livox Avia and Mid-360 scenes provided by FAST-Calib. Quantitative results on these datasets are given in the [arXiv version](https://arxiv.org/abs/2609.07516).
+**Other LiDAR types.** P²Calib also extends to scanning LiDARs, shown here on the Livox Avia and Mid-360 scenes provided by FAST-Calib. Quantitative results on these datasets are given in the [arXiv version (v2)](https://arxiv.org/abs/2609.07516v2).
 
 <div align="center">
 

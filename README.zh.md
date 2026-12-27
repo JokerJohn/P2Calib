@@ -27,7 +27,9 @@
 
 ## 动态
 
-- **2026/12**：P²Calib 被 *IEEE Transactions on Industrial Informatics*（TII）录用，代码、标定工具和标定板仿真器已开源。
+- **2026/12/25**：P²Calib 被 *IEEE Transactions on Industrial Informatics*（TII）录用，代码、标定工具和标定板仿真器已开源。
+- **2026/11/16**：收到 TII 小修（Minor Revision）意见。
+- **2026/10/13**：向 TII 提交初始版本。
 - **2026/09/07**：创建仓库。
 
 ## 视频
@@ -111,7 +113,7 @@ $$
 | <img src="./README/tab_real.png"> | <img src="./README/projection.png"> |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 
-**其他类型激光雷达。** 相同的检测参数同样适用于扫描式激光雷达，下图为 FAST-Calib 提供的 Livox Avia 与 Mid-360 场景，定量结果见 [arXiv 版本](https://arxiv.org/abs/2609.07516)。
+**其他类型激光雷达。** P²Calib 也可扩展至扫描式激光雷达，下图为 FAST-Calib 提供的 Livox Avia 与 Mid-360 场景，定量结果见 [arXiv 版本（v2）](https://arxiv.org/abs/2609.07516v2)。
 
 <div align="center">
 
